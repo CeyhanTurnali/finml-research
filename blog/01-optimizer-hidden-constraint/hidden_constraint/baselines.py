@@ -7,7 +7,7 @@ TRADING_DAYS = 252
 def equal_weights(n: int) -> np.ndarray:
     return np.full(n, 1.0 / n)
 
-def lodeit_wolf_cov(window: np.ndarray)-> np.ndarray:
+def ledoit_wolf_cov(window: np.ndarray)-> np.ndarray:
     return LedoitWolf().fit(window).covariance_*TRADING_DAYS
 
 def long_only_gmv(cov: np.ndarray)-> np.ndarray:
